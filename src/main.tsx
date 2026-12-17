@@ -2,7 +2,7 @@ import { render } from "preact";
 import { App } from "./App";
 import { createHttpApi } from "./api";
 import config from "../config.json";
-import { loadToken, pairFromUrl } from "./pairing";
+import { loadPlayer, loadToken, pairFromUrl } from "./pairing";
 import { puzzleSourceFor } from "./puzzleSource";
 import type { PuzzleBatch } from "./logic/schedule";
 import "./styles.css";
@@ -36,6 +36,7 @@ async function main() {
   const cleaned = pairFromUrl(localStorage, window.location.href);
   if (cleaned) window.history.replaceState(null, "", cleaned);
   const token = loadToken(localStorage);
+  const player = loadPlayer(localStorage);
 
   try {
     const batch = await loadBatch();
@@ -46,6 +47,7 @@ async function main() {
         config={{ ...config, siteUrl }}
         clock={() => new Date()}
         store={localStorage}
+        player={player}
         api={token && config.apiUrl ? createHttpApi(config.apiUrl, token) : undefined}
         share={
           typeof navigator.share === "function"

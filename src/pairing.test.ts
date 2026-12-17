@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { loadToken, pairFromUrl } from "./pairing";
+import { loadPlayer, loadToken, pairFromUrl } from "./pairing";
 import type { KeyValueStore } from "./logic/persistence";
 
 function memoryStore(): KeyValueStore {
@@ -45,5 +45,20 @@ describe("pairFromUrl", () => {
     pairFromUrl(store, "https://sudoodle.test/?token=old");
     pairFromUrl(store, "https://sudoodle.test/?token=new");
     expect(loadToken(store)).toBe("new");
+  });
+
+  test("remembers who the device belongs to from the link", () => {
+    const store = memoryStore();
+    pairFromUrl(store, "https://sudoodle.test/?token=abc&as=him");
+    expect(loadPlayer(store)).toBe("him");
+    pairFromUrl(store, "https://sudoodle.test/?token=def&as=her");
+    expect(loadPlayer(store)).toBe("her");
+  });
+
+  test("an unpaired device, or a link with an unknown player, counts as her", () => {
+    expect(loadPlayer(memoryStore())).toBe("her");
+    const store = memoryStore();
+    pairFromUrl(store, "https://sudoodle.test/?token=abc&as=someone");
+    expect(loadPlayer(store)).toBe("her");
   });
 });

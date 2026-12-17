@@ -66,6 +66,12 @@ describe("the Ready screen", () => {
     expect(screen.getByText(/medium/i)).toBeInTheDocument();
   });
 
+  test("greets him by his name on a device paired as him", () => {
+    setup({ player: "him" });
+    expect(screen.getByText(/Hi Blair/)).toBeInTheDocument();
+    expect(screen.queryByText(/Sam/)).toBeNull();
+  });
+
   test("keeps the puzzle hidden until Start is tapped", () => {
     setup();
     expect(screen.queryByRole("button", { name: /^Row 1, column 1,/ })).toBeNull();

@@ -19,6 +19,7 @@ import {
   type Timer,
 } from "./logic/timer";
 import type { DayView, LeaderboardApi } from "./api";
+import type { Player } from "./logic/leaderboard";
 import { Results } from "./components/Results";
 import { enqueueResult, flushQueue, pendingResults } from "./sync";
 
@@ -33,6 +34,8 @@ export interface AppProps {
   config: AppConfig;
   clock: () => Date;
   store: KeyValueStore;
+  /** Who this device belongs to; decides the greeting and which leaderboard row is "you". */
+  player?: Player;
   /** Present only on a device paired with a player token. */
   api?: LeaderboardApi;
   /** Opens the system share sheet, if the browser has one. */
@@ -87,7 +90,7 @@ function messageFor(messages: string[], dateKey: string): string {
   return messages[n % messages.length] ?? messages[0]!;
 }
 
-function Day({ today, daily, config, clock, store, api, share, copy }: DayProps) {
+function Day({ today, daily, config, clock, store, api, share, copy, player = "her" }: DayProps) {
   const saved = useRef(loadSession(store, today)).current;
   const [started, setStarted] = useState(saved !== null);
   const [game, setGame] = useState<GameState>(() => saved?.game ?? newGame(daily.puzzle, daily.solution));
@@ -218,8 +221,8 @@ function Day({ today, daily, config, clock, store, api, share, copy }: DayProps)
     const board = view?.board;
     return (
       <Results
-        me={config.names.her}
-        them={config.names.him}
+        me={config.names[player]}
+        them={config.names[player === "her" ? "him" : "her"]}
         names={config.names}
         difficulty={daily.difficulty}
         seconds={finished.seconds}
@@ -241,7 +244,7 @@ function Day({ today, daily, config, clock, store, api, share, copy }: DayProps)
     return (
       <main class="screen">
         <Corgi pose="idle" size="large" />
-        <h1>Hi {config.names.her}! 💗</h1>
+        <h1>Hi {config.names[player]}! 💗</h1>
         <p class="difficulty">Today's puzzle is {daily.difficulty}</p>
         <button type="button" class="primary" onClick={begin}>
           Start
