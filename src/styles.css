@@ -83,6 +83,7 @@ button {
 
 .corgi {
   display: block;
+  object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }

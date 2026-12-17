@@ -19,9 +19,9 @@ Nothing else hardcodes a name.
 
 ## Corgi art
 
-Placeholder SVGs live in `public/corgi/` as `corgi-idle`, `corgi-happy`, `corgi-sad`, `corgi-celebrate`.
-To use your own art, replace those files (keep the names; transparent background; rasters at least 600px wide
-need the extension changed in `src/components/Corgi.tsx`).
+The art lives in `public/corgi/` as `corgi-idle.png`, `corgi-happy.png` and `corgi-sad.png` (transparent background).
+The celebrate pose reuses `corgi-happy.png`; to give it its own art, add a file and point `celebrate`
+at it in `POSE_FILE` in `src/components/Corgi.tsx`.
 
 ## One-time setup to go live
 

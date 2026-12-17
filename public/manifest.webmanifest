@@ -6,5 +6,5 @@
   "display": "standalone",
   "background_color": "#fff5f8",
   "theme_color": "#ffe4ee",
-  "icons": [{ "src": "/corgi/corgi-idle.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "/corgi/corgi-idle.png", "sizes": "357x474", "type": "image/png" }]
 }
